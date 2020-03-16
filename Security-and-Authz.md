@@ -14,6 +14,8 @@ The application as a whole consists of:
 
 The Routes on the Application Pod are configured with TLS Termination, so all connections from outside the cluster use HTTPS/WSS using the OpenShift cluster's SSL cert.
 
+When ContainerJFR's "minimal" image is specified then the image does not contain any web client assets, but otherwise there is no difference. When the Operator sees a ContainerJFR Custom Resource created with the `minimal: true` CR spec field then it selects the minimal ContainerJFR image and deploys it without its accompanying Grafana and jfr-datasource containers, and does not set the environment variables on the ContainerJFR container corresponding to Grafana setup. Again, the ContainerJFR instance itself still handles all HTTPS and WSS communications identically in this case, and all authz protocols are still enforced.
+
 ## Flow of JFR Data
 ContainerJFR connects to other JVM applications within its cluster using remote JMX, using cluster-internal URLs so that no traffic will potentially leave the cluster. These JMX connections do not currently support JMX connection security (auth credentials or SSL), but the connections are always hidden within OpenShift cluster networking as a firewall.
 
