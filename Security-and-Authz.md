@@ -16,7 +16,7 @@ The Routes on the Application Pod are configured with TLS Termination, so all co
 ## Flow of JFR Data
 ContainerJFR connects to other JVM applications within its cluster using remote JMX, using cluster-internal URLs so that no traffic will potentially leave the cluster. These JMX connections do not currently support JMX connection security (auth credentials or SSL), but the connections are always hidden within OpenShift cluster networking as a firewall.
 
-Once ContainerJFR has established a JMX connection to a target application its primary purpose is to enable JFR receordings on the target JVM. These recordings can be transferred from the target JVM back to ContainerJFR over this JMX connection. ContainerJFR does this for four purposes:
+Once ContainerJFR has established a JMX connection to a target application its primary purpose is to enable JFR recordings on the target JVM and expose them to the end user. These recordings can be transferred from the target JVM back to ContainerJFR over the JMX connection. ContainerJFR does this for four purposes:
 
 1. to generate JMC HTML Rules Reports of the JFR contents, which are served to clients over HTTPS
 2. to copy the JFR contents into a file saved in its OpenShift PersistentVolumeClaim ("archive")
