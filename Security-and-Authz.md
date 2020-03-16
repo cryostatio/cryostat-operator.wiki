@@ -26,6 +26,8 @@ Once ContainerJFR has established a JMX connection to a target application its p
 
 ("archived" JFR copies can also be streamed to clients over HTTPS or POSTed to jfr-datasource, and HTML Rules Reports can also be made of them)
 
+Here, "the client" may refer to an end user's browser when using ContainerJFR's web interface, or may be the end user using a direct WebSocket client (ex. `websocat`), or may be an OpenShift Operator controller acting as an automated WebSocket client. All of these cases are handled identically by ContainerJFR.
+
 TODO describe how jfr-datasource handles JFR files received by POST request and what information is exposed on API endpoints, even though these are hidden behind OpenShift networking
 
 ## ContainerJFR Authz Specifics
