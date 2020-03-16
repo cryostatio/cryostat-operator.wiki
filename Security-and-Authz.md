@@ -1,14 +1,15 @@
 ## General Application Architecture w.r.t Security
 The application as a whole consists of:
-* Application Pod
-  * ContainerJFR container instance
-    * Service + Route
-  * (optional) Grafana container instance
-    * Service + Route
-  * (optional) jfr-datasource container instance
-    * Service - *no* route, only accessible from within the cluster
-  * PersistentVolumeClaim for archived recordings
-  * Secret for Grafana credentials
+* ContainerJFR Deployment
+  * Application Pod
+    * ContainerJFR container instance
+      * Service + Route
+    * (optional) Grafana container instance
+      * Service + Route
+    * (optional) jfr-datasource container instance
+      * Service - *no* route, only accessible from within the cluster
+    * PersistentVolumeClaim for archived recordings
+    * Secret for Grafana credentials
 * Operator Pod
   * container-jfr-operator instance
 
