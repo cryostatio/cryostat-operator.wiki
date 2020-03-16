@@ -7,7 +7,8 @@ The application as a whole consists of:
     * Service + Route
   * (optional) jfr-datasource container instance
     * Service - *no* route, only accessible from within the cluster
-  * PersistentVolumeClaim
+  * PersistentVolumeClaim for archived recordings
+  * Secret for Grafana credentials
 * Operator Pod
   * container-jfr-operator instance
 
@@ -18,15 +19,17 @@ ContainerJFR connects to other JVM applications within its cluster using remote 
 
 Once ContainerJFR has established a JMX connection to a target application its primary purpose is to enable JFR recordings on the target JVM and expose them to the end user. These recordings can be transferred from the target JVM back to ContainerJFR over the JMX connection. ContainerJFR does this for four purposes:
 
-1. to generate JMC HTML Rules Reports of the JFR contents, which are served to clients over HTTPS
+1. to generate JMC HTML Rules Reports of the JFR contents, which are generated and kept in-memory, then served to clients over HTTPS
 2. to copy the JFR contents into a file saved in its OpenShift PersistentVolumeClaim ("archive")
 3. to stream a snapshot of the JFR contents over HTTPS to a requesting client's GET request
 4. to upload a snapshot of the JFR contents using HTTPS POST to the jfr-datasource
 
 ("archived" JFR copies can also be streamed to clients over HTTPS or POSTed to jfr-datasource, and HTML Rules Reports can also be made of them)
 
+TODO describe how jfr-datasource handles JFR files received by POST request and what information is exposed on API endpoints, even though these are hidden behind OpenShift networking
+
 ## ContainerJFR Authz Specifics
-When deployed in OpenShift, the ContainerJFR container instance detects this scenario and expects clients to provide a Bearer token on all Command Channel (WSS) connections as well as on any HTTPS API connections that can provide information about target applications within the cluster (ie authz are not checked only for requests for things like web-client assets). These tokens are the ones provided by OpenShift OAuth itself, ie. the user's account for that OpenShift instance/cluster. On each HTTPS request, ContainerJFR receives the token and send its own request to the internal OpenShift OAuth server to validate the token. If OpenShift OAuth validates the token the request is accepted. If OpenShift OAuth does not validate the token, or the user does not provide a token, then the request is rejected with a 401. Likewise, for each new WSS WebSocket connection, ContainerJFR expects the client to provide a token as part of the WebSocket SubProtocol header. This token is then passed to the OpenShift OAuth server in the same way previously described. If the token validation fails, the server will reply with an appropriate closure status code and message after the client sends its first message frame.
+When deployed in OpenShift, the ContainerJFR container instance detects this scenario and expects clients to provide a Bearer token on all Command Channel (WSS) connections as well as on any HTTPS API connections that can provide information about target applications within the cluster (ie authz are not checked only for requests for things like web-client assets). These tokens are the ones provided by OpenShift OAuth itself, ie. the user's account for that OpenShift instance/cluster. On each HTTPS request, ContainerJFR receives the token and sends its own request to the internal OpenShift OAuth server to validate the token. If OpenShift OAuth validates the token the request is accepted. If OpenShift OAuth does not validate the token, or the user does not provide a token, then the request is rejected with a 401. Likewise, for each new WSS WebSocket connection, ContainerJFR expects the client to provide a token as part of the WebSocket SubProtocol header. This token is then passed to the OpenShift OAuth server in the same way previously described. If the token validation fails, the server will reply with an appropriate closure status code and message after the client sends its first message frame.
 
 TODO describe non-OpenShift cases
 
