@@ -1,6 +1,6 @@
 ## General Application Architecture w.r.t Security
 
-![NetworkGraph](graph.png)
+![NetworkGraph](graph.svg)
 
 The application as a whole consists of:
 * ContainerJFR Deployment
