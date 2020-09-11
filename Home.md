@@ -1,4 +1,4 @@
 Welcome to the container-jfr-operator wiki!
 
-* [Security and Authz](Security-and-Authz.md)
-* [Inspecting Application Bundles](Inspecting-Application-Bundles.md)
+* [Security and Authz](wiki/Security-and-Authz.md)
+* [Inspecting Application Bundles](wiki/Inspecting-Application-Bundles.md)
