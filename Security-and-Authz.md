@@ -1,7 +1,10 @@
 ## General Application Architecture w.r.t Security
+
+![NetworkGraph](graph.png)
+
 The application as a whole consists of:
 * ContainerJFR Deployment
-  * Application Pod
+  * ContainerJFR Pod
     * ContainerJFR container instance
       * Service + Route
     * (optional) Grafana container instance
@@ -11,7 +14,7 @@ The application as a whole consists of:
     * PersistentVolumeClaim for archived recordings
     * Secret for Grafana credentials
 * Operator Pod
-  * container-jfr-operator instance
+  * container-jfr-operator instance, containing various controllers
 
 The Routes on the Application Pod are configured with TLS Termination, so all connections from outside the cluster use HTTPS/WSS using the OpenShift cluster's SSL cert.
 
