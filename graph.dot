@@ -1,6 +1,6 @@
 strict digraph deployment {
-    graph [fontsize=10 fontname="Verdana" compound="true"];
-    label="OpenShift Operator Deployment"
+    label="OpenShift Operator Deployment";
+    compound="true";
 
     subgraph cluster_0 {
         label="OpenShift Cluster"
