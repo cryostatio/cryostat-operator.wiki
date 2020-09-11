@@ -19,20 +19,20 @@ strict digraph deployment {
             }
 
             subgraph cluster_target2 {
-                label="Application 2"
-                JVM2 -> ContainerJFR [label="JMX/SSL+Auth"];
+                label="Application Pod 2"
+                JVM2 -> ContainerJFR [label="JMX/SSL+Auth" constraint="false"];
             }
 
             subgraph cluster_target1 {
-                label="Application 1"
-                JVM1 -> ContainerJFR [label="JMX/SSL+Auth"];
+                label="Application Pod 1"
+                JVM1 -> ContainerJFR [label="JMX/SSL+Auth" constraint="false"];
             }
 
-        }
+            subgraph cluster_operator {
+                label="Operator Pod"
+                OperatorControllers;
+            }
 
-        subgraph cluster_operator {
-            label="Operator Pod"
-            OperatorControllers;
         }
 
         ContainerJFR -> OperatorControllers [label="HTTPS + OpenShift Auth" lhead="cluster_operator"];
@@ -45,12 +45,12 @@ strict digraph deployment {
         {
             rank="same";
             OperatorCRDs [shape="diamond"];
-            WebClient [shape="diamond"];
+            WebClient [label="APIs and WebClient" shape="diamond"];
         }
 
         OperatorControllers -> OperatorCRDs [label="OpenShift (oc)" ltail="cluster_operator"];
         OperatorCRDs -> User [label="OpenShift (oc)"];
-        ContainerJFR -> WebClient -> User [label="HTTPS + OpenShift Auth"];
+        ContainerJFR -> WebClient -> User [label="HTTPS/WSS + OpenShift Auth"];
         GrafanaDashboard -> User [label="HTTPS + Grafana Secret Auth"];
     }
 
