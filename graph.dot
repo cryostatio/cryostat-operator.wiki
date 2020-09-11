@@ -1,5 +1,6 @@
 strict digraph deployment {
     label="OpenShift Operator Deployment";
+    newrank="true";
     compound="true";
 
     subgraph cluster_0 {
@@ -20,19 +21,24 @@ strict digraph deployment {
 
             subgraph cluster_target2 {
                 label="Application Pod 2"
-                JVM2 -> ContainerJFR [label="JMX/SSL+Auth" constraint="false"];
+                JVM2 -> ContainerJFR [label="JMX/SSL+Auth"];
             }
 
             subgraph cluster_target1 {
                 label="Application Pod 1"
-                JVM1 -> ContainerJFR [label="JMX/SSL+Auth" constraint="false"];
+                JVM1 -> ContainerJFR [label="JMX/SSL+Auth"];
             }
 
             subgraph cluster_operator {
                 label="Operator Pod"
                 OperatorControllers;
             }
+        }
 
+        {
+            rank="same";
+            JVM1;
+            JVM2;
         }
 
         ContainerJFR -> OperatorControllers [label="HTTPS + OpenShift Auth" lhead="cluster_operator"];
