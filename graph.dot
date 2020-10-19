@@ -14,8 +14,8 @@ strict digraph deployment {
                 ContainerJFR;
                 {
                     rank="same";
-                    ContainerJFR -> JFRDatasource [label="HTTPS"];
-                    JFRDatasource -> GrafanaDashboard [label="HTTPS"];
+                    ContainerJFR -> JFRDatasource [label="HTTP"];
+                    JFRDatasource -> GrafanaDashboard [label="HTTP"];
                 }
             }
 
