@@ -9,24 +9,24 @@ digraph deployment {
         subgraph cluster_namespace {
             label="Namespace";
 
-            subgraph cluster_ContainerJFR {
-                label="ContainerJFR Pod";
-                ContainerJFR;
+            subgraph cluster_Cryostat {
+                label="Cryostat Pod";
+                Cryostat;
                 {
                     rank="same";
-                    ContainerJFR -> JFRDatasource [style="dashed"];
+                    Cryostat -> JFRDatasource [style="dashed"];
                     JFRDatasource -> GrafanaDashboard [style="dashed"];
                 }
             }
 
             subgraph cluster_target2 {
                 label="Application Pod 2"
-                JVM2 -> ContainerJFR [color="green"];
+                JVM2 -> Cryostat [color="green"];
             }
 
             subgraph cluster_target1 {
                 label="Application Pod 1"
-                JVM1 -> ContainerJFR [color="green"];
+                JVM1 -> Cryostat [color="green"];
             }
 
             subgraph cluster_operator {
@@ -39,8 +39,8 @@ digraph deployment {
                 HTTP_API [label="HTTPS API" shape="diamond"];
                 WS_API [label="WSS API" shape="diamond"];
             }
-            ContainerJFR -> HTTP_API [color="red" label="+OpenShift Auth"];
-            ContainerJFR -> WS_API [color="blue" label="+OpenShift Auth"];
+            Cryostat -> HTTP_API [color="red" label="+OpenShift Auth"];
+            Cryostat -> WS_API [color="blue" label="+OpenShift Auth"];
         }
 
         {
