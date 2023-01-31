@@ -24,7 +24,7 @@ digraph deployment {
                 CryostatReports;
                 {
                     rank="same";
-                    Cryostat -> CryostatReports [style="dashed" lhead="cluster_Cryostat_Reports"];
+                    Cryostat -> CryostatReports [color="red" lhead="cluster_Cryostat_Reports"];
                 }
             }
 

@@ -82,8 +82,8 @@
 <!-- Cryostat&#45;&gt;CryostatReports -->
 <g id="edge3" class="edge">
 <title>Cryostat&#45;&gt;CryostatReports</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M85.73,-468.56C87.11,-459.94 88.88,-448.91 90.7,-437.58"/>
-<polygon fill="black" stroke="black" points="94.17,-438.02 92.3,-427.59 87.26,-436.91 94.17,-438.02"/>
+<path fill="none" stroke="red" d="M85.73,-468.56C87.11,-459.94 88.88,-448.91 90.7,-437.58"/>
+<polygon fill="red" stroke="red" points="94.17,-438.02 92.3,-427.59 87.26,-436.91 94.17,-438.02"/>
 </g>
 <!-- HTTP_API -->
 <g id="node8" class="node">
