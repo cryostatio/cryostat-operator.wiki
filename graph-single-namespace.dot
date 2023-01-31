@@ -19,6 +19,15 @@ digraph deployment {
                 }
             }
 
+            subgraph cluster_Cryostat_Reports {
+                label="Cryostat Reports Pod";
+                CryostatReports;
+                {
+                    rank="same";
+                    Cryostat -> CryostatReports [style="dashed" lhead="cluster_Cryostat_Reports"];
+                }
+            }
+
             subgraph cluster_target2 {
                 label="Application Pod 2"
                 JVM2 -> Cryostat [color="green"];
