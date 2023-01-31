@@ -28,6 +28,18 @@ digraph deployment {
                 }
             }
 
+            subgraph cluster_target3 {
+                label="Application Pod 3"
+                subgraph cluster_JVM3 {
+                    label="JVM3";
+                    style="rounded";
+                    subgraph JVM3_Agent {
+                        label="JVM3_Agent";
+                        JVM3_Agent -> Cryostat [color="red"];
+                    }
+                }
+            }
+
             subgraph cluster_target2 {
                 label="Application Pod 2"
                 JVM2 -> Cryostat [color="green"];
