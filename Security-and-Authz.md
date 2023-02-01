@@ -10,7 +10,7 @@ The Cryostat application as a whole consists of:
     * (optional) Grafana container instance
       * Service + Route
     * (optional) jfr-datasource container instance
-      * Service - *no* route, only accessible from within the cluster
+      * *No* service or route, only accessible from within the pod
     * PersistentVolumeClaim for archived recordings
     * Secret for Grafana credentials
 * Operator Pod
