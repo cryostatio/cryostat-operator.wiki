@@ -1,4 +1,4 @@
 Welcome to the cryostat-operator wiki!
 
-* [Security and Authz](./Security-and-Authz.md)
-* [Inspecting Application Bundles](./Inspecting-Application-Bundles.md)
+* [Security and Authz](wiki/Security-and-Authz)
+* [Inspecting Application Bundles](wiki/Inspecting-Application-Bundles)
