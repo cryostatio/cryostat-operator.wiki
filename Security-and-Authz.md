@@ -28,7 +28,7 @@ The Routes are configured with TLS Re-Encryption so all connections from outside
 
 ### Scenario
 
-![NetworkGraph](graph.svg)
+[![Network topology of Cryostat, its containers, and target applications](graph.svg)](graph.svg)
 
 In this scenario, the Cryostat Operator is installed into its own `namespace`. It runs here separately with its privileged `serviceaccount`. Cryostat CR objects are created to request the Operator to create Cryostat instances. The CR has a field for a list of `namespace` names that the associated Cryostat instance should be deployed across. When the Cryostat instances are created, they are supplied with an environment variable informing them which namespaces should be monitored. These Cryostat instances are deployed into their own separate `install namespaces` as well and run with their own lower privileged `serviceaccounts`. Using these privileges they perform an `Endpoints` query to discover target applications across each of the listed namespaces. Cryostat will only automatically discover those target applications (potentially including itself) that are located within this namespace. Cryostat queries the k8s/OpenShift API server for `Endpoints` objects within each `namespace`, then filters them for ports with either the name `jfr-jmx` or the number `9091`. Other applications, within the namespace or otherwise, may be registered via the Custom Targets API or the Discovery Plugin API (ex. using the Cryostat Agent), but Cryostat will not be aware that these applications may be in other namespaces.
 
