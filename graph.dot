@@ -112,6 +112,7 @@ digraph deployment {
             rank="same";
             JVM1;
             JVM2;
+            JVM3_Agent
         }
     }
 
