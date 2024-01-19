@@ -40,6 +40,13 @@ digraph deployment {
             }
         }
 
+        {
+            rank="same";
+            Cryostat1;
+            CryostatStorage1;
+            CryostatReports;
+        }
+
         subgraph cluster_namespace_c2 {
             label="Namespace C2";
 
@@ -65,6 +72,12 @@ digraph deployment {
                     AuthProxy2_1 -> CryostatStorage2 [color="red" style="dashed" dir="both"];
                 }
             }
+        }
+
+        {
+            rank="same";
+            Cryostat2;
+            CryostatStorage2;
         }
 
         subgraph cluster_namespace_c0 {
