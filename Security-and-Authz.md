@@ -9,7 +9,7 @@ The Cryostat 3.0 application as a whole consists of:
     * cryostat-db container instance
       * PersistentVolumeClaim for Postgres Database data
     * cryostat-storage container instance
-      * PersistentVolumeClaim for cryostat-storage data
+      * PersistentVolumeClaim for SeaweedFS data
     * (optional) Grafana container instance
     * (optional) jfr-datasource container instance
 * (optional) Cryostat Report Generator Deployment
