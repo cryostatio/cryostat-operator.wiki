@@ -13,9 +13,8 @@ The Cryostat 3.0 application as a whole consists of:
     * Grafana container instance
     * jfr-datasource container instance
 * (optional) Cryostat Report Generator Deployment
-  * Service (no Route) → Auth container
+  * Service (no Route) → Pods
   * Cryostat Report Generator Pod(s)
-    * Auth Proxy container instance
     * cryostat-report container instance
 * Operator Pod
   * cryostat-operator instance, containing various controllers
