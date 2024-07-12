@@ -8,14 +8,10 @@ The Cryostat 3.0 application as a whole consists of:
     * Cryostat container instance
     * cryostat-db container instance
       * PersistentVolumeClaim for Postgres Database data
-    * (optional) Grafana container instance
-    * (optional) jfr-datasource container instance
-* Cryostat Storage Deployment
-  * Service + Route → Auth container
-  * Cryostat Storage Pod
-    * Auth Proxy container instance
     * cryostat-storage container instance
       * PersistentVolumeClaim for cryostat-storage data
+    * (optional) Grafana container instance
+    * (optional) jfr-datasource container instance
 * (optional) Cryostat Report Generator Deployment
   * Service (no Route) → Auth container
   * Cryostat Report Generator Pod(s)
@@ -24,7 +20,7 @@ The Cryostat 3.0 application as a whole consists of:
 * Operator Pod
   * cryostat-operator instance, containing various controllers
 
-The Routes are configured with TLS Re-Encryption so all connections from outside the cluster use HTTPS/WSS using the OpenShift cluster's TLS cert externally. Internally, Service connections between Cryostat components use HTTPS with `cert-manager` (described in more detail below) to ensure that connections are private even within the cluster namespace. Each Auth Proxy container is either an `oauth2-proxy` configured with `htpasswd` `Basic` authentication, or an `openshift-oauth-proxy` delegating to the cluster's internal authentication/authorization server.
+The Routes are configured with TLS Re-Encryption so all connections from outside the cluster use HTTPS/WSS using the OpenShift cluster's TLS cert externally. Internally, Service connections between Cryostat components use HTTPS with `cert-manager` (described in more detail below) to ensure that connections are private even within the cluster namespace. Each Auth Proxy container is either an `oauth2-proxy` configured with `htpasswd` `Basic` authentication, or an `openshift-oauth-proxy` delegating to the cluster's internal authentication/authorization server and optional `htpasswd` authentication.
 
 ### Scenario
 

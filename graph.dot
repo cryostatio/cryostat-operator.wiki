@@ -14,6 +14,7 @@ digraph deployment {
                 AuthProxy1;
                 {
                     Cryostat1 -> CryostatDb1 [style="dashed" dir="both"];
+                    Cryostat1 -> CryostatStorage1 [style="dashed" dir="both"];
                     Cryostat1 -> JFRDatasource1 [color="red" style="dashed"];
                     JFRDatasource1 -> GrafanaDashboard1 [color="red" style="dashed"];
                     GrafanaDashboard1 -> AuthProxy1 [color="red" style="dashed"];
@@ -22,28 +23,15 @@ digraph deployment {
                 }
             }
 
-            subgraph cluster_Cryostat_Storage_1 {
-                label="Cryostat Storage Pod";
-                AuthProxy1_1;
-                {
-                    Cryostat1 -> AuthProxy1_1 [color="red" dir="both"];
-                    AuthProxy1_1 -> CryostatStorage1 [color="red" style="dashed" dir="both"];
-                }
-            }
-
             subgraph cluster_Cryostat_Reports_1 {
                 label="Cryostat Reports Pod";
-                CryostatReports -> AuthProxy1_2 [color="red" style="dashed" dir="both"];
-                {
-                    Cryostat1 -> AuthProxy1_2 [color="red"];
-                }
+                Cryostat1 -> CryostatReports [color="red"];
             }
         }
 
         {
             rank="same";
             Cryostat1;
-            CryostatStorage1;
             CryostatReports;
         }
 
@@ -56,6 +44,7 @@ digraph deployment {
                 Cryostat2;
                 {
                     Cryostat2 -> CryostatDb2 [style="dashed" dir="both"];
+                    Cryostat2 -> CryostatStorage2 [style="dashed" dir="both"];
                     Cryostat2 -> JFRDatasource2 [color="red" style="dashed"];
                     JFRDatasource2 -> GrafanaDashboard2 [color="red" style="dashed"];
                     GrafanaDashboard2 -> AuthProxy2 [color="red" style="dashed"]
@@ -63,21 +52,11 @@ digraph deployment {
                     Cryostat2 -> AuthProxy2 [color="blue" style="dashed" dir="both"];
                 }
             }
-
-            subgraph cluster_Cryostat_Storage_2 {
-                label="Cryostat Storage Pod";
-                AuthProxy2_1;
-                {
-                    Cryostat2 -> AuthProxy2_1 [color="red" dir="both"];
-                    AuthProxy2_1 -> CryostatStorage2 [color="red" style="dashed" dir="both"];
-                }
-            }
         }
 
         {
             rank="same";
             Cryostat2;
-            CryostatStorage2;
         }
 
         subgraph cluster_namespace_c0 {
@@ -88,7 +67,6 @@ digraph deployment {
                 OperatorControllers;
             }
         }
-
 
         subgraph cluster_namespace_a {
             label="Namespace A";
