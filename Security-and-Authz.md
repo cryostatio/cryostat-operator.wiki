@@ -1,17 +1,22 @@
 ## General Application Architecture w.r.t Security
 
-The Cryostat 3.0 application as a whole consists of:
+The Cryostat 4.0 application as a whole consists of:
 * Cryostat Deployment
   * Service + Route → Auth container
   * Cryostat Pod
     * Auth Proxy container instance
+    * Agent Proxy (Gateway) container instance
     * Cryostat container instance
-    * cryostat-db container instance
-      * PersistentVolumeClaim for Postgres Database data
-    * cryostat-storage container instance
-      * PersistentVolumeClaim for SeaweedFS data
     * Grafana container instance
     * jfr-datasource container instance
+* Storage Deployment
+  * Service (no Route) → Pod
+  * cryostat-storage container instance
+    * PersistentVolumeClaim for SeaweedFS data
+* Database Deployment
+  * Service (no Route) → Pod
+  * cryostat-db container instance
+    * PersistentVolumeClaim for Postgres Database data
 * (optional) Cryostat Report Generator Deployment
   * Service (no Route) → Pods
   * Cryostat Report Generator Pod(s)
@@ -19,13 +24,17 @@ The Cryostat 3.0 application as a whole consists of:
 * Operator Pod
   * cryostat-operator instance, containing various controllers
 
-The Routes are configured with TLS Re-Encryption so all connections from outside the cluster use HTTPS/WSS using the OpenShift cluster's TLS cert externally. Internally, Service connections between Cryostat components use HTTPS with `cert-manager` (described in more detail below) to ensure that connections are private even within the cluster namespace. Each Auth Proxy container is either an `oauth2-proxy` configured with `htpasswd` `Basic` authentication, or an `openshift-oauth-proxy` delegating to the cluster's internal authentication/authorization server and optional `htpasswd` authentication.
+The Routes are configured with TLS Re-Encryption so all connections from outside the cluster use HTTPS/WSS using the OpenShift cluster's TLS cert externally. Internally, Service connections between Cryostat components use TLS with `cert-manager` (described in more detail below) to ensure that connections are private even within the cluster namespace. Each Auth Proxy container is either an `oauth2-proxy` configured with `htpasswd` `Basic` authentication, or an `openshift-oauth-proxy` delegating to the cluster's internal authentication/authorization server and optional `htpasswd` authentication.
 
 ### Scenario
 
 [![Network topology of Cryostat, its containers, and target applications](graph.svg)](graph.svg)
 
-In this scenario, the Cryostat Operator is installed into its own `namespace`. It runs here separately with its privileged `serviceaccount`. Cryostat CR objects are created to request the Operator to create Cryostat instances. The CR has a field for a list of `namespace` names that the associated Cryostat instance should be deployed across. When the Cryostat instances are created, they are supplied with an environment variable informing them which namespaces should be monitored. These Cryostat instances are deployed into their own separate `install namespaces` as well and run with their own lower privileged `serviceaccounts`. Using these privileges they perform an `Endpoints` query to discover target applications across each of the listed namespaces. Cryostat will only automatically discover those target applications (potentially including itself) that are located within this namespace. Cryostat queries the k8s/OpenShift API server for `Endpoints` objects within each `namespace`, then filters them for ports with either the name `jfr-jmx` or the number `9091`. Other applications, within the namespace or otherwise, may be registered via the Custom Targets API or the Discovery Plugin API (ex. using the Cryostat Agent), but Cryostat will not be aware that these applications may be in other namespaces.
+In this scenario, the Cryostat Operator is installed into its own `namespace`. It runs here separately with its privileged `serviceaccount`. Cryostat CR objects are created to request the Operator to create Cryostat instances. The CR has a field for a list of `namespace` names that the associated Cryostat instance should be deployed across. When the Cryostat instances are created, they are supplied with an environment variable informing them which namespaces should be monitored. These Cryostat instances are deployed into their own separate `install namespaces` as well and run with their own lower privileged `serviceaccounts`. Using these privileges they perform an `Endpoints` query to discover target applications across each of the listed namespaces. Cryostat will only automatically discover those target applications (potentially including itself) that are located within these namespaces. Cryostat queries the k8s/OpenShift API server for `Endpoints` objects within each `namespace`, then filters them for ports with either the name `jfr-jmx` or the number `9091` (or both). Other applications, within the namespace or otherwise, may be registered via the Custom Targets API or the Discovery Plugin API (ex. using the Cryostat Agent), but Cryostat will not be aware that these applications may be in other namespaces.
+
+The Operator also creates NetworkPolicy objects to control the ingress of traffic to the various Cryostat components. The main Cryostat Service is allowed to receive traffic from any namespace within the cluster, or from its Route. The database, storage, and report generator Services are only allowed to receive traffic that originates from the Cryostat instance in the same namespace.
+
+The Agent Proxy (Gateway) container acts as an alternative to the Auth Proxy, specifically for use by Cryostat Agent instances, and in particular those deployed and configured by the Operator's autoconfiguration feature. This Proxy Gateway allows Agent instances to use TLS Client Authentication with a Certificate supplied by the Operator (via `cert-manager`) instead of Bearer auth tokens.
 
 With this setup, the target applications are not able to assume the privileges associated with the `serviceaccounts` for the Cryostat Operator or each of the Cryostat instances. Each Cryostat instance can discover and become aware of target JVM applications across any of the namespaces that this particular instance is monitoring. The separated namespaces also ease administration and access management, so cluster administrators can assign roles to users that allow them to work on projects within namespaces, and assign other roles to other users that allow them to acces Cryostat instances that may have visibility into those namespaces.
 

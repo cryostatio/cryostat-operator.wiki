@@ -13,26 +13,29 @@ digraph deployment {
                 label="Cryostat Pod";
                 AuthProxy1;
                 {
-                    Cryostat1 -> CryostatDb1 [style="dashed" dir="both"];
-                    Cryostat1 -> CryostatStorage1 [style="dashed" dir="both"];
                     Cryostat1 -> JFRDatasource1 [color="red" style="dashed"];
                     JFRDatasource1 -> GrafanaDashboard1 [color="red" style="dashed"];
                     GrafanaDashboard1 -> AuthProxy1 [color="red" style="dashed"];
                     Cryostat1 -> AuthProxy1 [color="red" style="dashed" dir="both"];
                     Cryostat1 -> AuthProxy1 [color="blue" style="dashed" dir="both"];
+                    Cryostat1 -> AgentProxy1 [color="red" style="dashed" dir="both"];
                 }
+            }
+
+            subgraph cluster_Cryostat_Database_1 {
+                label="Cryostat Database"
+                Cryostat1 -> CryostatDb1 [color="orange"];
+            }
+
+            subgraph cluster_Cryostat_Storage_1 {
+                label="Cryostat Storage"
+                Cryostat1 -> CryostatStorage1 [color="red"];
             }
 
             subgraph cluster_Cryostat_Reports_1 {
                 label="Cryostat Reports Pod";
                 Cryostat1 -> CryostatReports [color="red"];
             }
-        }
-
-        {
-            rank="same";
-            Cryostat1;
-            CryostatReports;
         }
 
         subgraph cluster_namespace_c2 {
@@ -43,14 +46,23 @@ digraph deployment {
                 AuthProxy2;
                 Cryostat2;
                 {
-                    Cryostat2 -> CryostatDb2 [style="dashed" dir="both"];
-                    Cryostat2 -> CryostatStorage2 [style="dashed" dir="both"];
                     Cryostat2 -> JFRDatasource2 [color="red" style="dashed"];
                     JFRDatasource2 -> GrafanaDashboard2 [color="red" style="dashed"];
                     GrafanaDashboard2 -> AuthProxy2 [color="red" style="dashed"]
                     Cryostat2 -> AuthProxy2 [color="red" style="dashed" dir="both"];
                     Cryostat2 -> AuthProxy2 [color="blue" style="dashed" dir="both"];
+                    Cryostat2 -> AgentProxy2 [color="red" style="dashed" dir="both"];
                 }
+            }
+
+            subgraph cluster_Cryostat_Database_2 {
+                label="Cryostat Database"
+                Cryostat2 -> CryostatDb2 [color="orange"];
+            }
+
+            subgraph cluster_Cryostat_Storage_2 {
+                label="Cryostat Storage"
+                Cryostat2 -> CryostatStorage2 [color="red"];
             }
         }
 
@@ -84,8 +96,8 @@ digraph deployment {
             }
         }
 
-        subgraph cluster_namespace_z {
-            label="Namespace Z";
+        subgraph cluster_namespace_y {
+            label="Namespace Y";
             subgraph cluster_target3 {
                 label="Application Pod 3"
                 subgraph cluster_JVM3 {
@@ -99,11 +111,56 @@ digraph deployment {
             }
         }
 
+        subgraph cluster_namespace_z {
+            label="Namespace Z";
+            subgraph cluster_target4 {
+                label="Application Pod 4"
+                subgraph cluster_JVM4 {
+                    label="JVM4";
+                    style="rounded";
+                    subgraph JVM4_Agent {
+                        label="JVM4_Agent";
+                        JVM4_Agent -> AgentProxy2 [color="red" dir="both"];
+                    }
+                }
+            }
+        }
+
         {
             rank="same";
             JVM1;
             JVM2;
-            JVM3_Agent
+            JVM3_Agent;
+            JVM4_Agent;
+        }
+
+        subgraph cluster_console {
+            label="OpenShift Console";
+
+            subgraph cluster_console_plugin {
+                label="Cryostat Console Plugin"
+                PluginService;
+                PluginPod1 -> PluginService [color="red"];
+                PluginPod1 -> PluginService [color="blue"];
+                PluginPod2 -> PluginService [color="red"];
+                PluginPod2 -> PluginService [color="blue"];
+
+                AuthProxy1 -> PluginPod1 [color="red"];
+                AuthProxy1 -> PluginPod1 [color="blue"];
+                AuthProxy1 -> PluginPod2 [color="red"];
+                AuthProxy1 -> PluginPod2 [color="blue"];
+                AuthProxy2 -> PluginPod1 [color="red"];
+                AuthProxy2 -> PluginPod1 [color="blue"];
+                AuthProxy2 -> PluginPod2 [color="red"];
+                AuthProxy2 -> PluginPod2 [color="blue"];
+            }
+
+            {
+                ConsoleService -> PluginUI [color="red"];
+                ConsoleService -> PluginUI [color="blue"];
+                PluginService -> ConsoleService [color="red"];
+                PluginService -> ConsoleService [color="blue"];
+            }
         }
     }
 
@@ -120,12 +177,12 @@ digraph deployment {
         OperatorControllers -> OperatorCRDs [color="red" label="OpenShift (oc)" ltail="cluster_operator"];
         OperatorCRDs -> User [color="red" label="OpenShift (oc)"];
         AuthProxy1 -> WebClient [color="red"];
-        AuthProxy1_1 -> WebClient [color="red"];
         AuthProxy2 -> WebClient [color="red"];
-        AuthProxy2_1 -> WebClient [color="red"];
         AuthProxy1 -> WebClient [color="blue"];
         AuthProxy2 -> WebClient [color="blue"];
         WebClient -> User [color="red"];
+        PluginUI -> User [color="red"];
+        PluginUI -> User [color="blue"];
     }
 
     subgraph cluster_legend {
@@ -138,7 +195,8 @@ digraph deployment {
         <tr><td align="right" port="i3">WS</td></tr>
         <tr><td align="right" port="i4">WSS</td></tr>
         <tr><td align="right" port="i5">JMX+TLS</td></tr>
-        <tr><td align="right" port="i6">Other</td></tr>
+        <tr><td align="right" port="i6">JDBC+TLS</td></tr>
+        <tr><td align="right" port="i7">Other</td></tr>
         </table>>]
         key2 [label=<<table border="0" cellpadding="2" cellspacing="0" cellborder="0">
         <tr><td port="i1">&nbsp;</td></tr>
@@ -147,13 +205,15 @@ digraph deployment {
         <tr><td port="i4">&nbsp;</td></tr>
         <tr><td port="i5">&nbsp;</td></tr>
         <tr><td port="i6">&nbsp;</td></tr>
+        <tr><td port="i7">&nbsp;</td></tr>
         </table>>]
         key:i1:e -> key2:i1:w [color=red style=dashed]
         key:i2:e -> key2:i2:w [color=red]
         key:i3:e -> key2:i3:w [color=blue style=dashed]
         key:i4:e -> key2:i4:w [color=blue]
         key:i5:e -> key2:i5:w [color=green]
-        key:i6:e -> key2:i6:w [color=black style=dashed]
+        key:i6:e -> key2:i6:w [color=orange]
+        key:i7:e -> key2:i7:w [color=black style=dashed]
     }
 
 }
