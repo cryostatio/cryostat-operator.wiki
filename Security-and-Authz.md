@@ -70,7 +70,7 @@ Once Cryostat has established a JMX or HTTP(S) connection to a target applicatio
 
 ("archived" JFR copies can also be streamed back out to clients over HTTPS, or POSTed to `jfr-datasource`, and Automated Rules Reports can also be made of them)
 
-Here, "the client" may refer to an end user's browser when using Cryostat's web interface, or may be the end user using a direct HTTP(S) client (ex. HTTPie or `curl`), or may be an OpenShift Operator controller acting as an automated client. All of these cases are handled identically by Cryostat.
+Here, "the client" may refer to an end user's browser when using Cryostat's web interface, or may be the end user using a direct HTTP(S) client (ex. HTTPie or `curl`), or may be any other external process acting as an automated external client. All of these cases are handled identically by Cryostat.
 
 `jfr-datasource` receives file uploads by `POST` request from the Cryostat container. Cryostat and `jfr-datasource` run together within the same Pod and use the local loopback network interface, so the file contents do not travel across the network outside of the Pod. These files are held in transient storage by the `jfr-datasource` container and the parsed JFR data contents held in-memory to make available for querying by the Grafana dashboard container, which also runs within the same Pod and communicates over the local loopback network interface.
 
