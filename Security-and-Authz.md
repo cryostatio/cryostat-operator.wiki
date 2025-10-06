@@ -9,7 +9,7 @@ The Cryostat 4.1 application as a whole consists of:
     * Cryostat container instance
     * Grafana container instance
     * jfr-datasource container instance
-* Storage Deployment
+* (optional, included by default) Storage Deployment
   * Service (no Route) → Pod
   * cryostat-storage container instance
     * PersistentVolumeClaim for SeaweedFS data
