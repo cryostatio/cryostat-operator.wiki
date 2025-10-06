@@ -1,6 +1,6 @@
 ## General Application Architecture w.r.t Security
 
-The Cryostat 4.0 application as a whole consists of:
+The Cryostat 4.1 application as a whole consists of:
 * Cryostat Deployment
   * Service + Route → Auth container
   * Cryostat Pod
@@ -23,6 +23,10 @@ The Cryostat 4.0 application as a whole consists of:
     * cryostat-report container instance
 * Operator Pod
   * cryostat-operator instance, containing various controllers
+* (optional, OpenShift-specific) Console Plugin Deployment
+  * Service (no Route) → Pods
+  * cryostat-openshift-console-plugin Pod
+      * cryostat-openshift-console-plugin/backend container instance
 
 The Routes are configured with TLS Re-Encryption so all connections from outside the cluster use HTTPS/WSS using the OpenShift cluster's TLS cert externally. Internally, Service connections between Cryostat components use TLS with `cert-manager` (described in more detail below) to ensure that connections are private even within the cluster namespace. Each Auth Proxy container is either an `oauth2-proxy` configured with `htpasswd` `Basic` authentication, or an `openshift-oauth-proxy` delegating to the cluster's internal authentication/authorization server and optional `htpasswd` authentication.
 
